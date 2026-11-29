@@ -28,12 +28,14 @@ If this were a live production hospital, this single chain would expose the orga
 
 No patient medical records were required to prove impact - the staff and shareholder data alone is sufficient to demonstrate full confidentiality failure.
 
-Key Finding at a Glance:
-ID	FINDING	SEVERITY
-M4-01	Sensitive database backup publicly accessible in /old/	Critical
-M4-02	Directory listing enabled on /old/	High
-M4-03	Sensitive metadata / internal comments in public PDF	Medium
-M4-04	Failure to remove legacy / migration files from production	High
+**Key Finding at a Glance:**
+
+| ID | FINDING | SEVERITY |
+| --- | --- | --- |
+| M4-01 | Sensitive database backup publicly accessible in `/old/` | Critical |
+| M4-02 | Directory listing enabled on `/old/` | High |
+| M4-03 | Sensitive metadata / internal comments in public PDF | Medium |
+| M4-04 | Failure to remove legacy / migration files from production | High |
 
 
 2.SCOPE AND METHODOLOGY
@@ -50,14 +52,16 @@ Out of Scope:
 Physical / social engineering against staff
 Any system without explicit written permission
 
-2.2 Tools Used
-TOOL	PURPOSE
-Kali Linux	Attacker operating system
-Web Browser	Manual browsing, directory enumeration
-wget	Downloading exposed files for analysis
-cat, grep	Analyzing SQL backup contents
-PDF Metadata viewer	Extracting Author / Comment fields from PDF 
-Manual Analysis	Verifying tables, salaries, shareholder data
+### 2.2 Tools Used
+
+| TOOL | PURPOSE |
+| --- | --- |
+| Kali Linux | Attacker operating system |
+| Web Browser | Manual browsing, directory enumeration |
+| `wget` | Downloading exposed files for analysis |
+| `cat`, `grep` | Analyzing SQL backup contents |
+| PDF Metadata viewer | Extracting Author / Comment fields from PDF |
+| Manual Analysis | Verifying tables, salaries, shareholder data |
 
 2.3 Approach Taken
 
@@ -78,14 +82,17 @@ None that prevented exploitation. The vulnerability was publicly accessible and 
 
 Finding M4-01: [CRITICAL] Sensitive Database Backup Publicly Accessible
 
-Location: `https://medirozahospital.com/old/mediroza_db_backup_2019.sql`
+Location:
+`https://medirozahospital.com/old/mediroza_db_backup_2019.sql`
 File Size: 7k
 Backup Date: 2019-08-27
 
 Description:
+
 A full SQL database backup was left in a publicly accessible directory on the production web server. Any unauthenticated internet user could download it with a single request.
 
 Proof of Exploitation:
+
 cd "/home/kali/Documents/Week 4/Mediroza"
 
 wget https://medirozahospital.com/old/mediroza_db_backup_2019.sql
@@ -94,14 +101,10 @@ ls -lh
 cat mediroza_db_backup_2019.sql
 
 
-
-
 The file contains an explicit warning at the top:
 
 WARNING: contains confidential staff and shareholder records`
 Backup date: 2019-08-27`
-
-
 
 
 
@@ -115,9 +118,11 @@ CREATE TABLE `staff` (
 
 
 Confirmed records extracted:
-Name	Job Title	Department	Monthly Salary (ZAR)	Date Joined
-Deepak Pillay	Lab Technologist	Diagnostics Lab	41,000	20/05/2015
-Kavitha Govender	Lab Technician	Diagnostics Lab	35,000	06/08/2018
+
+| Name | Job Title | Department | Monthly Salary (ZAR) | Date Joined |
+| --- | --- | --- | --- | --- |
+| Deepak Pillay | Lab Technologist | Diagnostics Lab | 41,000 | 20/05/2015 |
+| Kavitha Govender | Lab Technician | Diagnostics Lab | 35,000 | 06/08/2018 |
 
 
 
@@ -130,19 +135,21 @@ CREATE TABLE `shareholders` (
 )
 
 Confirmed full list extracted:
-#	Shareholder	Share %	Shares Held
-1	Rajesh Naidoo	18.00%	180,000
-2	Cedar Health Holdings (Pty) Ltd	15.00%	150,000
-3	Dr. Johan van der Merwe	12.00%	120,000
-4	Reddy Family Trust	11.00%	110,000
-5	Thabo Molefe	10.00%	100,000
-6	Sarah Botha	9.00%	90,000
-7	Dr. Ahmed Kara	8.00%	80,000
-8	Naledi Zulu	7.00%	70,000
-9	Michael Roberts	6.00%	60,000
-10	Dr. Vikram Chetty	4.00%	40,000
 
-Impact: Complete loss of confidentiality for staff HR data and corporate ownership data.
+| # | Shareholder | Share % | Shares Held |
+| --- | --- | --- | --- |
+| 1 | Rajesh Naidoo | 18.00% | 180,000 |
+| 2 | Cedar Health Holdings (Pty) Ltd | 15.00% | 150,000 |
+| 3 | Dr. Johan van der Merwe | 12.00% | 120,000 |
+| 4 | Reddy Family Trust | 11.00% | 110,000 |
+| 5 | Thabo Molefe | 10.00% | 100,000 |
+| 6 | Sarah Botha | 9.00% | 90,000 |
+| 7 | Dr. Ahmed Kara | 8.00% | 80,000 |
+| 8 | Naledi Zulu | 7.00% | 70,000 |
+| 9 | Michael Roberts | 6.00% | 60,000 |
+| 10 | Dr. Vikram Chetty | 4.00% | 40,000 |
+
+**Impact:** Complete loss of confidentiality for staff HR data and corporate ownership data.
 
 
 Finding M4-02: [HIGH] Directory Listing Enabled on `/old/`
@@ -150,9 +157,11 @@ Finding M4-02: [HIGH] Directory Listing Enabled on `/old/`
 Location: https://medirozahospital.com/old/
 
 Description:
+
 The /old/ directory had directory listing enabled, allowing anyone to browse its contents without knowing the filename in advance.
 
 Proof:
+
 Navigating to /old/ returned:
 Index of /old/
 mediroza_db_backup_2019.sql    2026-09-04 02:02    7k
@@ -168,6 +177,7 @@ Finding M4-03: [MEDIUM] Sensitive Metadata / Internal Comments in Public PDF
 File: patient_report_3_UNLOCKED.pdf
 
 Description:
+
 A publicly accessible PDF contained internal metadata that directly led to the backup discovery.
 
 Proof - Metadata Found:
@@ -190,6 +200,7 @@ This demonstrates how a single piece of seemingly harmless metadata can compromi
 Finding M4-04: [HIGH] Legacy / Migration Files Left on Production
 
 Description:
+
 The backup was left on the server during a site migration and never removed. The comment "do not delete" suggests it was intentionally kept for convenience, without considering security risk.
 
 Legacy files, old backups, and migration artefacts should never remain on a production web server.
@@ -224,15 +235,14 @@ Justification:
 Systemic issue - if one backup was left, others likely exist
 Indicates no decommissioning / cleanup checklist for migrations
  
-Overall Risk Summary:
-Severity	Count
-Critical	1
-High	2
-Medium	1
-Low	0
+**Overall Risk Summary:**
 
-
-
+| Severity | Count |
+| --- | --- |
+| Critical | 1 |
+| High | 2 |
+| Medium | 1 |
+| Low | 0 |
 
 
 5. RECOMMENDATIONS AND REMEDIATION
