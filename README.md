@@ -100,6 +100,9 @@ wget https://medirozahospital.com/old/mediroza_db_backup_2019.sql
 ls -lh
 cat mediroza_db_backup_2019.sql
 
+https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/8834f9b7be14311050c025ed42bef52f7adeb3a8/Screenshot%202026-11-27%20165716.png
+
+
 
 The file contains an explicit warning at the top:
 
