@@ -198,6 +198,9 @@ Public PDF (metadata)
   -> Download mediroza_db_backup_2019.sql 
   -> Extract staff salaries + shareholder data
 
+  https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/a100c139c9d58db17b9fc5da443bee128bd41541/Screenshot%202026-11-29%20234727.png
+  
+
 This demonstrates how a single piece of seemingly harmless metadata can compromise an entire database.
 
 Finding M4-04: [HIGH] Legacy / Migration Files Left on Production
