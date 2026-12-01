@@ -140,7 +140,7 @@ Risk Level Key
 
 🟢 Low
 
-8. Recommendations
+7. ## Recommendations
 Based on the assessment findings, the following actions are recommended:
 Recommendation 1
 Review all publicly accessible directories and remove unnecessary disclosures.
@@ -159,7 +159,7 @@ Perform periodic web application security reviews and vulnerability assessments.
 Recommendation 8
 Implement secure data classification and document retention procedures.
 
-9. Conclusion
+8. ## Conclusion
 During Week 4 of the NetworkWalks Cybersecurity Program, a black-box penetration test was conducted against the Mediroza General Hospital web application.
 The assessment demonstrated how publicly available information, application behavior, document metadata, and legacy resources can contribute to security exposure. Multiple findings were documented and categorized according to risk level.
 The most significant observations involved legacy resource exposure and disclosure of sensitive organizational information. Addressing these findings should be considered a high priority.
