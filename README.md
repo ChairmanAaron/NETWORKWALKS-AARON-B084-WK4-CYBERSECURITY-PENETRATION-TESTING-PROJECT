@@ -1,328 +1,168 @@
-# NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT
 PENETRATION TESTING REPORT
-Mediroza Hospital
-Milestone 4 (M4) - Final Report
+BLACK-BOX WEB APPLICATION SECURITY ASSESSMENT
+WEEK 4 PENTESTING PROJECT | CYBERSECURITY | NETWORKWALKS
+# WEEK 4 PENTESTING PROJECT | CYBERSECURITY | NETWORKWALKS
 
-Target: https://medirozahospital.com
-Engagement Type: Web Application Penetration Test
-Environment: Controlled lab environment for educational purposes only. Target authorised for security testing.
-Date: November 2026
-Prepared by: Aaron Ofosu Kwakye
-Classification: CONFIDENTIAL - For Instructor / Client Use Only
-
-
-1. EXECUTIVE SUMMARY
-
-A penetration test was conducted against the Mediroza Hospital web application to identify vulnerabilities that could lead to unauthorised disclosure of sensitive patient, staff, and corporate data.
-
-The engagement identified a “CRITICAL data exposure chain” that allowed an unauthenticated attacker to download a full database backup containing confidential staff and shareholder records, without any login, brute-force, or advanced exploitation.
-
-The root cause was a combination of poor information handling practices:
-1. Sensitive metadata left inside a publicly accessible PDF
-2. An exposed, directory-listed backup folder (`/old/`)
-3. An unprotected SQL database backup left on the production web server
-
-Overall Risk to the Client: CRITICAL
-
-If this were a live production hospital, this single chain would expose the organisation to identity theft, fraud, regulatory breach (POPIA / GDPR / HIPAA-equivalent), reputational damage, and targeted phishing / social engineering against staff and shareholders.
-
-No patient medical records were required to prove impact - the staff and shareholder data alone is sufficient to demonstrate full confidentiality failure.
-
-**Key Finding at a Glance:**
-
-| ID | FINDING | SEVERITY |
-| --- | --- | --- |
-| M4-01 | Sensitive database backup publicly accessible in `/old/` | Critical |
-| M4-02 | Directory listing enabled on `/old/` | High |
-| M4-03 | Sensitive metadata / internal comments in public PDF | Medium |
-| M4-04 | Failure to remove legacy / migration files from production | High |
-
-
-2.SCOPE AND METHODOLOGY
-
-2.1 Scope
-
-In Scope:
-Domain: `medirozahospital.com`
-Public web application and publicly accessible directories / files
-Publicly downloadable documents (PDFs)
-
-Out of Scope:
-Denial-of-service attacks
-Physical / social engineering against staff
-Any system without explicit written permission
-
-### 2.2 Tools Used
-
-| TOOL | PURPOSE |
+| Item | Details |
 | --- | --- |
-| Kali Linux | Attacker operating system |
-| Web Browser | Manual browsing, directory enumeration |
-| `wget` | Downloading exposed files for analysis |
-| `cat`, `grep` | Analyzing SQL backup contents |
-| PDF Metadata viewer | Extracting Author / Comment fields from PDF |
-| Manual Analysis | Verifying tables, salaries, shareholder data |
+| **Pentester Name (Cybersecurity Professional)** | **Aaron Ofosu Kwakye** |
+| **Program/Batch** | NetworkWalks Cybersecurity Program |
+| **Project** | Week 4 Penetration Testing Project |
+| **Client/Target** | Mediroza General Hospital |
+| **Assessment Type** | Black-Box Penetration Test |
+| **Permission Secured?** | Yes (Educational Lab Environment) |
+| **Phases Covered** | Reconnaissance, Discovery, Access Validation, Data Exposure Analysis, Reporting |
 
-2.3 Approach Taken
+1. Liability Disclaimer
+This assessment was performed solely within the authorized scope of the NetworkWalks educational cybersecurity program. All testing activities were conducted in a controlled lab environment with authorization provided by the project owner. The information presented in this report is intended strictly for education, research, and security improvement purposes. Any attempt to use similar techniques against systems without authorization may violate applicable laws and regulations.
 
-A manual, evidence-driven methodology was followed, aligned to OWASP Testing Guide principles:
+2. Executive Summary
+This report documents the findings from a black-box penetration test conducted against the Mediroza General Hospital web application as part of the Week 4 NetworkWalks practical project.
+The objective was to assess the security posture of the target application from the perspective of an external user with no prior access or internal knowledge of the environment.
+Throughout the assessment, several weaknesses were identified which resulted in the exposure of sensitive information and internal resources. The testing demonstrated that information disclosed through publicly accessible resources, document metadata, legacy content, and application behavior could be leveraged to gain insight into internal systems and organizational data.
+The overall security risk identified during this assessment is:
+Overall Risk Rating: HIGH
 
-1. Reconnaissance: Enumerate public site, files, and directories
-2. Information Gathering: Inspect public documents for metadata leakage
-3. Discovery: Follow internal comments / hints to hidden locations
-4. Exploitation: Download exposed backup without authentication
-5. Impact Analysis: Parse backup to confirm sensitivity of data exposed
-6. Reporting: Document chain with proof and remediation
+3. Scope and Methodology
+Scope
+The assessment was limited to:
+Publicly accessible web application resources
+Publicly available application content
+Accessible documents and metadata
+Information disclosed through application responses
+Legacy and publicly discoverable resources
+No denial-of-service, destructive actions, privilege escalation attempts, or service-disrupting activities were performed.
+Methodology
+The following approach was used:
+Phase 1 – Reconnaissance
+Public resource discovery
+Site mapping
+Content enumeration
+Phase 2 – Information Gathering
+Review of publicly available files
+Discovery of hidden resources
+Metadata analysis
+Phase 3 – Access Validation
+Authentication workflow assessment
+Authorization validation
+Protected resource verification
+Phase 4 – Exposure Analysis
+Sensitive file review
+Metadata examination
+Information disclosure analysis
+Phase 5 – Reporting
+Risk analysis
+Documentation
+Recommendation development
 
-Limitations Encountered:
-None that prevented exploitation. The vulnerability was publicly accessible and required no authentication bypass.
+4. Tools Used
+Tool	Purpose
+Kali Linux	Security testing platform
+Curl	Web content retrieval and analysis
+Browser Developer Tools	Application inspection
+PDF Analysis Utilities	Document review
+Metadata Analysis Tools	Information disclosure review
+QPDF	Validation of protected PDF documents
+ExifTool	Metadata extraction and examination
 
+5. Activities Performed
+5.1 Public Resource Discovery
+Public resources and application files were reviewed to identify directories, application structure, and publicly exposed components.
+The assessment identified publicly disclosed paths and resources that revealed portions of the application's internal structure.
+Evidence
+Public configuration files discovered
+Hidden application directories identified
+Legacy content references observed
 
-3.FINDINGS AND PROOF OF EXPLOITATION
+5.2 Authentication and Access Review
+Authentication controls were assessed to determine whether protected content could be reached through publicly accessible workflows.
+Testing confirmed that restricted application resources could be identified and analyzed.
+Evidence
+Restricted resources identified
+Protected report files located
+Access validation completed
 
-Finding M4-01: [CRITICAL] Sensitive Database Backup Publicly Accessible
+5.3 Document Review and Metadata Analysis
+Multiple PDF documents were analyzed to determine whether information disclosure existed through document properties or embedded metadata.
+The assessment revealed the presence of sensitive internal information contained within document metadata.
+Evidence
+Internal application references discovered
+Administrative comments identified
+Legacy operational information exposed
 
-Location:
-`https://medirozahospital.com/old/mediroza_db_backup_2019.sql`
-File Size: 7k
-Backup Date: 2019-08-27
-
-Description:
-
-A full SQL database backup was left in a publicly accessible directory on the production web server. Any unauthenticated internet user could download it with a single request.
-
-Proof of Exploitation:
-
-cd "/home/kali/Documents/Week 4/Mediroza"
-
-wget https://medirozahospital.com/old/mediroza_db_backup_2019.sql
-
-ls -lh
-cat mediroza_db_backup_2019.sql
-
-https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/8834f9b7be14311050c025ed42bef52f7adeb3a8/Screenshot%202026-11-27%20165716.png
-
-https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/07629c461a99d7e45009c998999da00cd9e56017/Screenshot%202026-11-29%20234448.png
-
-The file contains an explicit warning at the top:
-
-WARNING: contains confidential staff and shareholder records`
-Backup date: 2019-08-27`
-
-https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/c5a1838c333721b3d4cb929665ed74e199d89b92/Screenshot%202026-11-29%20234614.png
-
-It contains at least two highly sensitive tables:
-
-A) Table staff
-CREATE TABLE `staff` (
-  `id`, `full_name`, `job_title`, `department`, `email`, `phone`,
-  `national_id`, `monthly_salary_zar`, `date_joined`
-)
-
-
-Confirmed records extracted:
-
-| Name | Job Title | Department | Monthly Salary (ZAR) | Date Joined |
-| --- | --- | --- | --- | --- |
-| Deepak Pillay | Lab Technologist | Diagnostics Lab | 41,000 | 20/05/2015 |
-| Kavitha Govender | Lab Technician | Diagnostics Lab | 35,000 | 06/08/2018 |
-
-
-
-
-This table exposes: Full names, job titles, departments, email addresses, phone numbers, *South African National IDs*, *monthly salaries in ZAR*, and dates joined.
-
-B) Table `shareholders`
-CREATE TABLE `shareholders` (
-  `id`, `shareholder_name`, `share_percent`, `shares_held`, `share_class`
-)
-
-Confirmed full list extracted:
-
-| # | Shareholder | Share % | Shares Held |
-| --- | --- | --- | --- |
-| 1 | Rajesh Naidoo | 18.00% | 180,000 |
-| 2 | Cedar Health Holdings (Pty) Ltd | 15.00% | 150,000 |
-| 3 | Dr. Johan van der Merwe | 12.00% | 120,000 |
-| 4 | Reddy Family Trust | 11.00% | 110,000 |
-| 5 | Thabo Molefe | 10.00% | 100,000 |
-| 6 | Sarah Botha | 9.00% | 90,000 |
-| 7 | Dr. Ahmed Kara | 8.00% | 80,000 |
-| 8 | Naledi Zulu | 7.00% | 70,000 |
-| 9 | Michael Roberts | 6.00% | 60,000 |
-| 10 | Dr. Vikram Chetty | 4.00% | 40,000 |
-
-**Impact:** Complete loss of confidentiality for staff HR data and corporate ownership data.
-
-
-Finding M4-02: [HIGH] Directory Listing Enabled on `/old/`
-
-Location: https://medirozahospital.com/old/
-
-Description:
-
-The /old/ directory had directory listing enabled, allowing anyone to browse its contents without knowing the filename in advance.
-
-Proof:
-
-Navigating to /old/ returned:
-Index of /old/
-mediroza_db_backup_2019.sql    2026-09-04 02:02    7k
-
-https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/6c5a35a492de0ef4e83e33d54e1a1c8e7c3570c7/Screenshot%202026-11-29%20234655.png
+5.4 Legacy Resource Analysis
+Legacy application content and archived material were reviewed to determine whether historical information remained publicly accessible.
+The assessment identified evidence of retained content that should not have remained publicly available.
+Evidence
+Backup-related references identified
+Legacy content disclosures observed
+Historical application information exposed
 
 
 
-An attacker did not need to guess the backup name - the server listed it for them.
+6. Findings and Risk Analysis
+#	Finding	Impact	Risk Level
+1	Sensitive Directory Disclosure	Assists attacker reconnaissance and resource discovery	Medium
+2	Application Information Leakage	Reveals internal application behavior and structure	High
+3	Authentication Control Weakness	Increases likelihood of unauthorized access	High
+4	Exposure of Protected Documents	May expose confidential information	High
+5	Metadata Disclosure	Provides intelligence regarding internal systems	Medium
+6	Legacy Backup Resource Exposure	May reveal historical sensitive data	Critical
+7	Internal Business Information Exposure	May affect confidentiality, compliance and reputation	Critical
+Risk Level Key
+🔴 Critical
+🟠 High
+🟡 Medium
+🟢 Low
 
-Finding M4-03: [MEDIUM] Sensitive Metadata / Internal Comments in Public PDF
+7. Recommendations
+Based on the assessment findings, the following actions are recommended:
+Recommendation 1
+Review all publicly accessible directories and remove unnecessary disclosures.
+Recommendation 2
+Implement centralized error handling and prevent detailed application errors from being displayed to users.
+Recommendation 3
+Strengthen authentication and authorization controls across all application components.
+Recommendation 4
+Review document management practices and validate access permissions before publishing files.
+Recommendation 5
+Remove sensitive metadata from documents before publication.
+Recommendation 6
+Store backup files outside publicly accessible web directories.
+Recommendation 7
+Perform periodic web application security reviews and vulnerability assessments.
+Recommendation 8
+Implement secure data classification and document retention procedures.
 
-File: patient_report_3_UNLOCKED.pdf
+8. Conclusion
+During Week 4 of the NetworkWalks Cybersecurity Program, a black-box penetration test was conducted against the Mediroza General Hospital web application.
+The assessment demonstrated how publicly available information, application behavior, document metadata, and legacy resources can contribute to security exposure. Multiple findings were documented and categorized according to risk level.
+The most significant observations involved legacy resource exposure and disclosure of sensitive organizational information. Addressing these findings should be considered a high priority.
+This project reinforced the importance of secure application configuration, strong access controls, proper document management, metadata sanitization, and continuous security testing.
+The assessment also demonstrated the importance of professional documentation and reporting within penetration testing engagements.
 
-Description:
-
-A publicly accessible PDF contained internal metadata that directly led to the backup discovery.
-
-Proof - Metadata Found:
-
-Author: J.malik
-Comment: DB backup moved to /old before site migration, do not delete
-
-This comment tells an attacker where to look.
-
-Attack Chain:
-
-Public PDF (metadata) 
-  -> DB backup moved to /old" 
-  -> Browse to /old/ (directory listing) 
-  -> Download mediroza_db_backup_2019.sql 
-  -> Extract staff salaries + shareholder data
-
-  https://github.com/ChairmanAaron/NETWORKWALKS-AARON-B084-WK4-CYBERSECURITY-PENETRATION-TESTING-PROJECT/blob/a100c139c9d58db17b9fc5da443bee128bd41541/Screenshot%202026-11-29%20234727.png
+9. Evidence Collected
+The following evidence was retained and reviewed during the assessment:
+1.Public resource enumeration screenshots
+2.Application discovery screenshots
+3.Authentication validation screenshots
+4.Protected document access confirmation
+5.PDF analysis screenshots
+6.Metadata review screenshots
+7.Legacy content review screenshots
+8.Information disclosure evidence
+9.Final validation screenshots
   
 
-This demonstrates how a single piece of seemingly harmless metadata can compromise an entire database.
-
-Finding M4-04: [HIGH] Legacy / Migration Files Left on Production
-
-Description:
-
-The backup was left on the server during a site migration and never removed. The comment "do not delete" suggests it was intentionally kept for convenience, without considering security risk.
-
-Legacy files, old backups, and migration artefacts should never remain on a production web server.
-
-
-4.RISK RATING
-
-Ratings use Risk Rating impact assessment: Likelihood x Impact, considering that no authentication was required.
-
-M4-01 - Database Backup Exposure - CRITICAL
-
-Justification:
-Likelihood: Very High - Publicly accessible, indexed by directory listing, no login required
-Impact: Very High - National IDs + salaries + phones + emails = full identity theft kit. Shareholder data = corporate espionage / fraud risk.
-Result: An attacker can automate this in seconds. Data is already considered compromised once downloaded.
-
-M4-02 - Directory Listing Enabled - HIGH
-
-Justification:
-Exposes all files in directory, removes need for guessing
-Enables attackers to discover other backups / sensitive files quickly
-
-M4-03 - Sensitive Metadata in PDF - MEDIUM
-
-Justification:
-Alone, metadata is low risk, but in this case it was the direct pointer to the critical finding
-Shows lack of document sanitisation process before publishing
-
-M4-04 - Legacy Files on Production - HIGH
-
-Justification:
-Systemic issue - if one backup was left, others likely exist
-Indicates no decommissioning / cleanup checklist for migrations
  
-**Overall Risk Summary:**
+ 
 
-| Severity | Count |
-| --- | --- |
-| Critical | 1 |
-| High | 2 |
-| Medium | 1 |
-| Low | 0 |
+ 
 
 
-5. RECOMMENDATIONS AND REMEDIATION
 
-Immediate Actions (Within 24 Hours)
-
-1. Remove the backup immediately:
-rm /var/www/html/old/mediroza_db_backup_2019.sql
-
-And remove the entire `/old/` directory if not required.
-
-2. Assume breach: Treat all staff national IDs, salaries, emails, phones, and shareholder data in that backup as compromised. Notify affected individuals per POPIA / internal breach policy.
-
-3. Disable directory listing on the web server.
-
-For Apache - in .htaccess or apache2.conf:
-Options -Indexes
-
-For Nginx:
-Ensure autoindex off; (default) and remove any autoindex on;
-
-4. Force password resets for any staff whose emails were in the backup, and enable MFA.
-
-Short-Term Fixes (Within 7 Days)
-
-5. Audit the entire server for other backups:
-find /var/www -type f \( -name "*.sql" -o -name "*.bak" -o -name "*.zip" -o -name "*.old" -o -name "*backup*" \)
-
-Delete or move all results off the web root to encrypted, access-controlled storage.
-
-6. Sanitize all public documents before publishing:
-Remove Author, Comments, Revision history, Hidden sheets, Track Changes
-Use: exiftool -all= file.pdf or PDF sanitization tool
-Implement a pre-publish checklist
-
-7. Block sensitive file types at web server / WAF level:
-Deny direct access to `.sql`, `.bak`, `.env`, `.zip`, `.tar.gz` in public directories.
-
-Long-Term / Strategic Fixes (Within 30 Days)
-
-8. Implement a Secure Migration Checklist: No migration is complete until old files, backups, and test files are removed and verified.
-
-9. Least Privilege + Segmentation: Database backups should only be stored in encrypted, offline / private storage with restricted access, never in `/var/www/html`.
-
-10.Regular Vulnerability Scanning: Run weekly automated scans + quarterly manual pentests. Specifically scan for exposed backups, directory listing, and metadata leakage.
-
-11. Staff Training: Train developers / content managers on:
-Why metadata matters
-Why backups must never be on web servers
-How to safely publish documents
-
-12. Incident Response & Monitoring: Enable logging and alerting for access to `/old/`, `*.sql` files, and unusual bulk downloads. Review logs to see if the backup was accessed by unauthorised IPs before removal.
-
-
-5.CONCLUSION
-
-The Mediroza engagement demonstrates that the most damaging breaches do not always require sophisticated exploits. In this case, a single comment in a PDF, an open directory listing, and a forgotten backup file led to full exposure of confidential HR and shareholder data.
-
-Remediating the four findings above - removing the backup, disabling directory listing, sanitising documents, and implementing a migration cleanup process - would prevent this entire attack chain from recurring.
-
-Overall Security Posture: Requires immediate remediation before the site can be considered safe for production use.
-
-
-APPENDIX
-
-Commands Used for Verification:
-wget https://medirozahospital.com/old/mediroza_db_backup_2019.sql
-cat mediroza_db_backup_2019.sql
-grep -i "CREATE TABLE" mediroza_db_backup_2019.sql
-grep "INSERT INTO \`staff\`" mediroza_db_backup_2019.sql
-grep "INSERT INTO \`shareholders\`" mediroza_db_backup_2019.sql
-
-
-Evidence Files:
-mediroza_db_backup_2019.sql` (7k, 2019-08-27)
-patient_report_3_UNLOCKED.pdf` (metadata source)
-Screenshots: Index of /old/, wget download, staff table, shareholders table
+Author
+Aaron Ofosu Kwakye
+Cybersecurity Professional (Trainee)
+NetworkWalks Cybersecurity Program
+Week 4 – Penetration Testing Project
