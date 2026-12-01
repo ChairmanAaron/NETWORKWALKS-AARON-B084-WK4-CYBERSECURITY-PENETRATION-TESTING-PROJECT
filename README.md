@@ -32,7 +32,7 @@ Overall Risk Rating: HIGH
 
 
 3. ## Scope and Methodology
-Scope
+### Scope
 
 The assessment was limited to:
 
@@ -44,7 +44,7 @@ The assessment was limited to:
   
 No denial-of-service, destructive actions, privilege escalation attempts, or service-disrupting activities were performed.
 
-Methodology
+### Methodology
 
 The following approach was used:
 
@@ -88,38 +88,38 @@ Phase 4 – Exposure Analysis
 
 
 5. ## Activities Performed
-5.1 Public Resource Discovery
+### 5.1 Public Resource Discovery
 Public resources and application files were reviewed to identify directories, application structure, and publicly exposed components.
 The assessment identified publicly disclosed paths and resources that revealed portions of the application's internal structure.
 
-Evidence
+### Evidence
   Public configuration files discovered<br>
   Hidden application directories identified<br>
   Legacy content references observed<br>
 
-5.2 Authentication and Access Review
+### 5.2 Authentication and Access Review
 Authentication controls were assessed to determine whether protected content could be reached through publicly accessible workflows.
 Testing confirmed that restricted application resources could be identified and analyzed.
 
-Evidence
+### Evidence
   Restricted resources identified<br>
   Protected report files located<br>
   Access validation completed<br>
 
-5.3 Document Review and Metadata Analysis
+### 5.3 Document Review and Metadata Analysis
 Multiple PDF documents were analyzed to determine whether information disclosure existed through document properties or embedded metadata.
 The assessment revealed the presence of sensitive internal information contained within document metadata.
 
-Evidence
+### Evidence
   Internal application references discovered<br>
   Administrative comments identified<br>
   Legacy operational information exposed<br>
 
-5.4 Legacy Resource Analysis
+### 5.4 Legacy Resource Analysis
 Legacy application content and archived material were reviewed to determine whether historical information remained publicly accessible.
 The assessment identified evidence of retained content that should not have remained publicly available.
 
-Evidence
+### Evidence
   Backup-related references identified<br>
   Legacy content disclosures observed<br>
   Historical application information exposed<br>
@@ -136,7 +136,7 @@ Evidence
 | 6 | Legacy Backup Resource Exposure | May reveal historical sensitive data | Critical |
 | 7 | Internal Business Information Exposure | May affect confidentiality, compliance and reputation | Critical |
 
-Risk Level Key
+### Risk Level Key
 
 🔴 Critical
 
@@ -149,28 +149,28 @@ Risk Level Key
 7. ## Recommendations
 Based on the assessment findings, the following actions are recommended:
 
-Recommendation 1
+### Recommendation 1
 Review all publicly accessible directories and remove unnecessary disclosures.
 
-Recommendation 2
+### Recommendation 2
 Implement centralized error handling and prevent detailed application errors from being displayed to users.
 
-Recommendation 3
+### Recommendation 3
 Strengthen authentication and authorization controls across all application components.
 
-Recommendation 4
+### Recommendation 4
 Review document management practices and validate access permissions before publishing files.
 
-Recommendation 5
+### Recommendation 5
 Remove sensitive metadata from documents before publication.
 
-Recommendation 6
+### Recommendation 6
 Store backup files outside publicly accessible web directories.
 
-Recommendation 7
+### Recommendation 7
 Perform periodic web application security reviews and vulnerability assessments.
 
-Recommendation 8
+### Recommendation 8
 Implement secure data classification and document retention procedures.
 
 8. ## Conclusion
@@ -184,7 +184,7 @@ This project reinforced the importance of secure application configuration, stro
 
 The assessment also demonstrated the importance of professional documentation and reporting within penetration testing engagements.
 
-9. Evidence Collected
+9. ## Evidence Collected
 The following evidence was retained and reviewed during the assessment:
   1.Public resource enumeration screenshots
   2.Application discovery screenshots
