@@ -33,13 +33,15 @@ Overall Risk Rating: HIGH
 
 3. ## Scope and Methodology
 Scope
-The assessment was limited to:
-  Publicly accessible web application resources
-  Publicly available application content
-  Accessible documents and metadata
-  Information disclosed through application responses
 
-Legacy and publicly discoverable resources
+The assessment was limited to:
+
+  Publicly accessible web application resources.
+  Publicly available application content.
+  Accessible documents and metadata.
+  Information disclosed through application responses.
+  Legacy and publicly discoverable resources.
+  
 No denial-of-service, destructive actions, privilege escalation attempts, or service-disrupting activities were performed.
 
 Methodology
@@ -49,7 +51,9 @@ The following approach was used:
 Phase 1 – Reconnaissance
 
   Public resource discovery
+  
   Site mapping
+  
   Content enumeration
   
 Phase 2 – Information Gathering
