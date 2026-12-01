@@ -18,50 +18,61 @@ WEEK 4 PENTESTING PROJECT | CYBERSECURITY | NETWORKWALKS
 | **Permission Secured?** | Yes (Educational Lab Environment) |
 | **Phases Covered** | Reconnaissance, Discovery, Access Validation, Data Exposure Analysis, Reporting |
 
-1. Liability Disclaimer
+
+1. ## Liability Disclaimer
 This assessment was performed solely within the authorized scope of the NetworkWalks educational cybersecurity program. All testing activities were conducted in a controlled lab environment with authorization provided by the project owner. The information presented in this report is intended strictly for education, research, and security improvement purposes. Any attempt to use similar techniques against systems without authorization may violate applicable laws and regulations.
 
-2. Executive Summary
+
+2. ## Executive Summary
 This report documents the findings from a black-box penetration test conducted against the Mediroza General Hospital web application as part of the Week 4 NetworkWalks practical project.
 The objective was to assess the security posture of the target application from the perspective of an external user with no prior access or internal knowledge of the environment.
 Throughout the assessment, several weaknesses were identified which resulted in the exposure of sensitive information and internal resources. The testing demonstrated that information disclosed through publicly accessible resources, document metadata, legacy content, and application behavior could be leveraged to gain insight into internal systems and organizational data.
 The overall security risk identified during this assessment is:
 Overall Risk Rating: HIGH
 
-3. Scope and Methodology
+
+3. ## Scope and Methodology
 Scope
 The assessment was limited to:
-Publicly accessible web application resources
-Publicly available application content
-Accessible documents and metadata
-Information disclosed through application responses
+  Publicly accessible web application resources
+  Publicly available application content
+  Accessible documents and metadata
+  Information disclosed through application responses
+
 Legacy and publicly discoverable resources
 No denial-of-service, destructive actions, privilege escalation attempts, or service-disrupting activities were performed.
-Methodology
-The following approach was used:
-Phase 1 – Reconnaissance
-Public resource discovery
-Site mapping
-Content enumeration
-Phase 2 – Information Gathering
-Review of publicly available files
-Discovery of hidden resources
-Metadata analysis
-Phase 3 – Access Validation
-Authentication workflow assessment
-Authorization validation
-Protected resource verification
-Phase 4 – Exposure Analysis
-Sensitive file review
-Metadata examination
-Information disclosure analysis
-Phase 5 – Reporting
-Risk analysis
-Documentation
-Recommendation development
 
-4. Tools Used
-## Tools Used
+Methodology
+
+The following approach was used:
+
+Phase 1 – Reconnaissance
+  Public resource discovery
+  Site mapping
+  Content enumeration
+  
+Phase 2 – Information Gathering
+  Review of publicly available files
+  Discovery of hidden resources
+  Metadata analysis
+  
+Phase 3 – Access Validation
+  Authentication workflow assessment
+  Authorization validation
+  Protected resource verification
+  
+Phase 4 – Exposure Analysis
+  Sensitive file review
+  Metadata examination
+  Information disclosure analysis
+  
+  Phase 5 – Reporting
+    Risk analysis
+    Documentation
+    Recommendation development
+
+
+4. ## Tools Used
 
 | Tool | Purpose |
 | --- | --- |
@@ -73,7 +84,8 @@ Phase 5 – Reporting
 | QPDF | Validation of protected PDF documents |
 | ExifTool | Metadata extraction and examination |
 
-5. Activities Performed
+
+5. ## Activities Performed
 5.1 Public Resource Discovery
 Public resources and application files were reviewed to identify directories, application structure, and publicly exposed components.
 The assessment identified publicly disclosed paths and resources that revealed portions of the application's internal structure.
@@ -175,7 +187,11 @@ The following evidence was retained and reviewed during the assessment:
 
 
 Author
+
 Aaron Ofosu Kwakye
+
 Cybersecurity Professional (Trainee)
+
 NetworkWalks Cybersecurity Program
+
 Week 4 – Penetration Testing Project
