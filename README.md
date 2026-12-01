@@ -1,7 +1,12 @@
 PENETRATION TESTING REPORT
 BLACK-BOX WEB APPLICATION SECURITY ASSESSMENT
 WEEK 4 PENTESTING PROJECT | CYBERSECURITY | NETWORKWALKS
+
+<div align="center">
+
 # WEEK 4 PENTESTING PROJECT | CYBERSECURITY | NETWORKWALKS
+
+</div>
 
 | Item | Details |
 | --- | --- |
@@ -56,14 +61,17 @@ Phase 5 – Reporting
 Recommendation development
 
 4. Tools Used
-Tool	Purpose
-Kali Linux	Security testing platform
-Curl	Web content retrieval and analysis
-Browser Developer Tools	Application inspection
-PDF Analysis Utilities	Document review
-Metadata Analysis Tools	Information disclosure review
-QPDF	Validation of protected PDF documents
-ExifTool	Metadata extraction and examination
+## Tools Used
+
+| Tool | Purpose |
+| --- | --- |
+| Kali Linux | Security testing platform |
+| Curl | Web content retrieval and analysis |
+| Browser Developer Tools | Application inspection |
+| PDF Analysis Utilities | Document review |
+| Metadata Analysis Tools | Information disclosure review |
+| QPDF | Validation of protected PDF documents |
+| ExifTool | Metadata extraction and examination |
 
 5. Activities Performed
 5.1 Public Resource Discovery
@@ -100,22 +108,25 @@ Evidence
 
 
 
-6. Findings and Risk Analysis
-#	Finding	Impact	Risk Level
-1	Sensitive Directory Disclosure	Assists attacker reconnaissance and resource discovery	Medium
-2	Application Information Leakage	Reveals internal application behavior and structure	High
-3	Authentication Control Weakness	Increases likelihood of unauthorized access	High
-4	Exposure of Protected Documents	May expose confidential information	High
-5	Metadata Disclosure	Provides intelligence regarding internal systems	Medium
-6	Legacy Backup Resource Exposure	May reveal historical sensitive data	Critical
-7	Internal Business Information Exposure	May affect confidentiality, compliance and reputation	Critical
+## 6. Findings and Risk Analysis
+
+| # | Finding | Impact | Risk Level |
+| --- | --- | --- | --- |
+| 1 | Sensitive Directory Disclosure | Assists attacker reconnaissance and resource discovery | Medium |
+| 2 | Application Information Leakage | Reveals internal application behavior and structure | High |
+| 3 | Authentication Control Weakness | Increases likelihood of unauthorized access | High |
+| 4 | Exposure of Protected Documents | May expose confidential information | High |
+| 5 | Metadata Disclosure | Provides intelligence regarding internal systems | Medium |
+| 6 | Legacy Backup Resource Exposure | May reveal historical sensitive data | Critical |
+| 7 | Internal Business Information Exposure | May affect confidentiality, compliance and reputation | Critical |
+
 Risk Level Key
 🔴 Critical
 🟠 High
 🟡 Medium
 🟢 Low
 
-7. Recommendations
+8. Recommendations
 Based on the assessment findings, the following actions are recommended:
 Recommendation 1
 Review all publicly accessible directories and remove unnecessary disclosures.
@@ -134,14 +145,14 @@ Perform periodic web application security reviews and vulnerability assessments.
 Recommendation 8
 Implement secure data classification and document retention procedures.
 
-8. Conclusion
+9. Conclusion
 During Week 4 of the NetworkWalks Cybersecurity Program, a black-box penetration test was conducted against the Mediroza General Hospital web application.
 The assessment demonstrated how publicly available information, application behavior, document metadata, and legacy resources can contribute to security exposure. Multiple findings were documented and categorized according to risk level.
 The most significant observations involved legacy resource exposure and disclosure of sensitive organizational information. Addressing these findings should be considered a high priority.
 This project reinforced the importance of secure application configuration, strong access controls, proper document management, metadata sanitization, and continuous security testing.
 The assessment also demonstrated the importance of professional documentation and reporting within penetration testing engagements.
 
-9. Evidence Collected
+10. Evidence Collected
 The following evidence was retained and reviewed during the assessment:
 1.Public resource enumeration screenshots
 2.Application discovery screenshots
