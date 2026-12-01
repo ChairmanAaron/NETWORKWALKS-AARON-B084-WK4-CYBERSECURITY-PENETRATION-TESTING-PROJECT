@@ -19,11 +19,11 @@ WEEK 4 PENTESTING PROJECT | CYBERSECURITY | NETWORKWALKS
 | **Phases Covered** | Reconnaissance, Discovery, Access Validation, Data Exposure Analysis, Reporting |
 
 
-1. ## Liability Disclaimer
+## 1.  Liability Disclaimer
 This assessment was performed solely within the authorized scope of the NetworkWalks educational cybersecurity program. All testing activities were conducted in a controlled lab environment with authorization provided by the project owner. The information presented in this report is intended strictly for education, research, and security improvement purposes. Any attempt to use similar techniques against systems without authorization may violate applicable laws and regulations.
 
 
-2. ## Executive Summary
+ ## 2. Executive Summary
 This report documents the findings from a black-box penetration test conducted against the Mediroza General Hospital web application as part of the Week 4 NetworkWalks practical project.
 The objective was to assess the security posture of the target application from the perspective of an external user with no prior access or internal knowledge of the environment.
 Throughout the assessment, several weaknesses were identified which resulted in the exposure of sensitive information and internal resources. The testing demonstrated that information disclosed through publicly accessible resources, document metadata, legacy content, and application behavior could be leveraged to gain insight into internal systems and organizational data.
@@ -31,7 +31,7 @@ The overall security risk identified during this assessment is:
 Overall Risk Rating: HIGH
 
 
-3. ## Scope and Methodology
+ ## 3.  Scope and Methodology
 ### Scope
 
 The assessment was limited to:
@@ -74,7 +74,7 @@ Phase 4 – Exposure Analysis
     Recommendation development<br>
 
 
-4. ## Tools Used
+ ## 4. Tools Used
 
 | Tool | Purpose |
 | --- | --- |
@@ -87,7 +87,7 @@ Phase 4 – Exposure Analysis
 | ExifTool | Metadata extraction and examination |
 
 
-5. ## Activities Performed
+ ## 5. Activities Performed
 ### 5.1 Public Resource Discovery
 Public resources and application files were reviewed to identify directories, application structure, and publicly exposed components.
 The assessment identified publicly disclosed paths and resources that revealed portions of the application's internal structure.
@@ -124,7 +124,7 @@ The assessment identified evidence of retained content that should not have rema
   Legacy content disclosures observed<br>
   Historical application information exposed<br>
 
-6. ## Findings and Risk Analysis
+ ## 6. Findings and Risk Analysis
 
 | # | Finding | Impact | Risk Level |
 | --- | --- | --- | --- |
@@ -146,7 +146,7 @@ The assessment identified evidence of retained content that should not have rema
 
 🟢 Low
 
-7. ## Recommendations
+ ## 7. Recommendations
 Based on the assessment findings, the following actions are recommended:
 
 ### Recommendation 1
@@ -173,7 +173,7 @@ Perform periodic web application security reviews and vulnerability assessments.
 ### Recommendation 8
 Implement secure data classification and document retention procedures.
 
-8. ## Conclusion
+ ## 8. Conclusion
 During Week 4 of the NetworkWalks Cybersecurity Program, a black-box penetration test was conducted against the Mediroza General Hospital web application.
 
 The assessment demonstrated how publicly available information, application behavior, document metadata, and legacy resources can contribute to security exposure. Multiple findings were documented and categorized according to risk level.
@@ -184,17 +184,17 @@ This project reinforced the importance of secure application configuration, stro
 
 The assessment also demonstrated the importance of professional documentation and reporting within penetration testing engagements.
 
-9. ## Evidence Collected
-The following evidence was retained and reviewed during the assessment:
-  1.Public resource enumeration screenshots
-  2.Application discovery screenshots
-  3.Authentication validation screenshots
-  4.Protected document access confirmation
-  5.PDF analysis screenshots
-  6.Metadata review screenshots
-  7.Legacy content review screenshots
-  8.Information disclosure evidence
-  9.Final validation screenshots
+ ## 9. Evidence Collected
+The following evidence was retained and reviewed during the assessment:<br>
+  1.Public resource enumeration screenshots<br>
+  2.Application discovery screenshots<br>
+  3.Authentication validation screenshots<br>
+  4.Protected document access confirmation<br>
+  5.PDF analysis screenshots<br>
+  6.Metadata review screenshots<br>
+  7.Legacy content review screenshots<br>
+  8.Information disclosure evidence<br>
+  9.Final validation screenshots<br>
   
 
  
@@ -204,7 +204,7 @@ The following evidence was retained and reviewed during the assessment:
 
 
 
-# Author
+## Author
 
 Aaron Ofosu Kwakye
 
