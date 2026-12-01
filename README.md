@@ -124,7 +124,7 @@ The assessment identified evidence of retained content that should not have rema
   Legacy content disclosures observed<br>
   Historical application information exposed<br>
 
-## 6. Findings and Risk Analysis
+6. ## Findings and Risk Analysis
 
 | # | Finding | Impact | Risk Level |
 | --- | --- | --- | --- |
