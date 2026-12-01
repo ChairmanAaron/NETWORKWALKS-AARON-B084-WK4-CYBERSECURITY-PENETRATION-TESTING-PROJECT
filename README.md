@@ -47,26 +47,31 @@ Methodology
 The following approach was used:
 
 Phase 1 – Reconnaissance
+
   Public resource discovery
   Site mapping
   Content enumeration
   
 Phase 2 – Information Gathering
+
   Review of publicly available files
   Discovery of hidden resources
   Metadata analysis
   
 Phase 3 – Access Validation
+
   Authentication workflow assessment
   Authorization validation
   Protected resource verification
   
 Phase 4 – Exposure Analysis
+
   Sensitive file review
   Metadata examination
   Information disclosure analysis
   
   Phase 5 – Reporting
+  
     Risk analysis
     Documentation
     Recommendation development
