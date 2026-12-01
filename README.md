@@ -36,11 +36,11 @@ Scope
 
 The assessment was limited to:
 
-  Publicly accessible web application resources.
-  Publicly available application content.
-  Accessible documents and metadata.
-  Information disclosed through application responses.
-  Legacy and publicly discoverable resources.
+  Publicly accessible web application resources<br>
+  Publicly available application content<br>
+  Accessible documents and metadata<br>
+  Information disclosed through application responses<br>
+  Legacy and publicly discoverable resources<br>
   
 No denial-of-service, destructive actions, privilege escalation attempts, or service-disrupting activities were performed.
 
@@ -49,36 +49,29 @@ Methodology
 The following approach was used:
 
 Phase 1 – Reconnaissance
-
-  Public resource discovery
-  
-  Site mapping
-  
-  Content enumeration
+  Public resource discovery<br>
+  Site mapping<br>
+  Content enumeration<br>
   
 Phase 2 – Information Gathering
-
-  Review of publicly available files
-  Discovery of hidden resources
-  Metadata analysis
+  Review of publicly available files<br>
+  Discovery of hidden resources<br>
+  Metadata analysis<br>
   
 Phase 3 – Access Validation
-
-  Authentication workflow assessment
-  Authorization validation
-  Protected resource verification
+  Authentication workflow assessment<br>
+  Authorization validation<br>
+  Protected resource verification<br>
   
 Phase 4 – Exposure Analysis
-
-  Sensitive file review
-  Metadata examination
-  Information disclosure analysis
+  Sensitive file review<br>
+  Metadata examination<br>
+  Information disclosure analysis<br>
   
   Phase 5 – Reporting
-  
-    Risk analysis
-    Documentation
-    Recommendation development
+    Risk analysis<br>
+    Documentation<br>
+    Recommendation development<br>
 
 
 4. ## Tools Used
@@ -100,36 +93,36 @@ Public resources and application files were reviewed to identify directories, ap
 The assessment identified publicly disclosed paths and resources that revealed portions of the application's internal structure.
 
 Evidence
-  Public configuration files discovered
-  Hidden application directories identified
-  Legacy content references observed
+  Public configuration files discovered<br>
+  Hidden application directories identified<br>
+  Legacy content references observed<br>
 
 5.2 Authentication and Access Review
 Authentication controls were assessed to determine whether protected content could be reached through publicly accessible workflows.
 Testing confirmed that restricted application resources could be identified and analyzed.
 
 Evidence
-  Restricted resources identified
-  Protected report files located
-  Access validation completed
+  Restricted resources identified<br>
+  Protected report files located<br>
+  Access validation completed<br>
 
 5.3 Document Review and Metadata Analysis
 Multiple PDF documents were analyzed to determine whether information disclosure existed through document properties or embedded metadata.
 The assessment revealed the presence of sensitive internal information contained within document metadata.
 
 Evidence
-  Internal application references discovered
-  Administrative comments identified
-  Legacy operational information exposed
+  Internal application references discovered<br>
+  Administrative comments identified<br>
+  Legacy operational information exposed<br>
 
 5.4 Legacy Resource Analysis
 Legacy application content and archived material were reviewed to determine whether historical information remained publicly accessible.
 The assessment identified evidence of retained content that should not have remained publicly available.
 
 Evidence
-  Backup-related references identified
-  Legacy content disclosures observed
-  Historical application information exposed
+  Backup-related references identified<br>
+  Legacy content disclosures observed<br>
+  Historical application information exposed<br>
 
 ## 6. Findings and Risk Analysis
 
