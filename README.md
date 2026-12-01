@@ -106,8 +106,6 @@ Evidence
 Legacy content disclosures observed
 Historical application information exposed
 
-
-
 ## 6. Findings and Risk Analysis
 
 | # | Finding | Impact | Risk Level |
@@ -121,9 +119,13 @@ Evidence
 | 7 | Internal Business Information Exposure | May affect confidentiality, compliance and reputation | Critical |
 
 Risk Level Key
+
 🔴 Critical
+
 🟠 High
+
 🟡 Medium
+
 🟢 Low
 
 8. Recommendations
