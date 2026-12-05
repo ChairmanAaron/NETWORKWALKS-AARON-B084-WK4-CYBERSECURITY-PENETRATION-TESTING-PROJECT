@@ -77,5 +77,9 @@ The assessment demonstrated how seemingly minor information disclosures can cont
 Remediation Recommendations<br>
 Professional Penetration Testing Report<br>
 
+
+
+
+
 ## Disclaimer<br>
 This project was conducted entirely within an authorized educational environment provided through the NetworkWalks Cybersecurity Program. All activities were performed within the approved scope and for educational purposes only.
